@@ -7,14 +7,20 @@
 The plugin applies syntax highlighting to the following Amber script elements:
 
 * Shebang lines
-* Inline and documentation comments
+* Inline and documentation comments (with `TODO`/`FIXME` markers)
 * Compiler flags
 * Function names for definitions and calls
-* Keywords and data types
-* Numeric and boolean operators
-* Numeric and boolean literals
-* String literals with interpolation
-* Bash commands with interpolation
+* Keywords: conditionals, loops, imports, declarations
+* Command modifiers (`silent`, `suppress`, `trust`, `sudo`)
+* Failure handlers (`failed`, `succeeded`, `exited`) and `?` propagation
+* Builtins (`echo`, `cd`, `mv`, `lines`, `len`, `status`, ...)
+* Data types, including union types like `Text | Int`
+* Arithmetic, comparison, range and word operators
+* Integer, float, boolean and null literals
+* String literals with escapes and interpolated expressions
+* Bash commands with escapes, options and interpolated expressions
+
+Blocks support `foldmethod=syntax`.
 
 ## Editor Options
 
@@ -23,6 +29,7 @@ The plugin also sets these Vim options:
 * Insert spaces not tabs; indent by four spaces
 * Enable smart indentation, so we indent on line after "{"
 * Continue inline or documentation comments on next line
+* Comment lines with `//` (`commentstring`)
 
 ## Plugin Installation
 

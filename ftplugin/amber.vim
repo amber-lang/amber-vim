@@ -15,4 +15,9 @@ setlocal smartindent
 setlocal formatoptions+=ro
 setlocal comments=:///,://
 
+" Comment lines with `//` (used by `gc` and similar plugins).
+setlocal commentstring=//\ %s
+
+let b:undo_ftplugin = "setlocal expandtab< tabstop< softtabstop< shiftwidth< smartindent< formatoptions< comments< commentstring<"
+
 let b:did_ftplugin = "amber"
