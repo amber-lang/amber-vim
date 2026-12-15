@@ -3,146 +3,93 @@ if exists("b:current_syntax")
 endif
 
 " Shebang line.
-syntax match amberShebang "\v^#!.+$"
-highlight link amberShebang Special
+syntax match amberShebang "\%^#!.*$"
+highlight default link amberShebang PreProc
 
-" Compiler flags.
-syntax match amberFlags "\v#\[.+\]"
-highlight link amberFlags Special
+" Compiler flags, e.g. `#[allow_absurd_cast]`.
+syntax match amberAttribute "#\[\h\w*\]"
+highlight default link amberAttribute PreProc
 
 " Keywords.
-syntax keyword amberKeyword and
-syntax keyword amberKeyword as
-syntax keyword amberKeyword await
-syntax keyword amberKeyword break
-syntax keyword amberKeyword cd
-syntax keyword amberKeyword clear
-syntax keyword amberKeyword const
-syntax keyword amberKeyword continue
-syntax keyword amberKeyword cp
-syntax keyword amberKeyword disown
-syntax keyword amberKeyword echo
-syntax keyword amberKeyword else
-syntax keyword amberKeyword exit
-syntax keyword amberKeyword exited
-syntax keyword amberKeyword fail
-syntax keyword amberKeyword failed
-syntax keyword amberKeyword for
-syntax keyword amberKeyword from
-syntax keyword amberKeyword fun
-syntax keyword amberKeyword if
-syntax keyword amberKeyword import
-syntax keyword amberKeyword in
-syntax keyword amberKeyword is
-syntax keyword amberKeyword len
-syntax keyword amberKeyword let
-syntax keyword amberKeyword lines
-syntax keyword amberKeyword lock
-syntax keyword amberKeyword loop
-syntax keyword amberKeyword ls
-syntax keyword amberKeyword main
-syntax keyword amberKeyword mv
-syntax keyword amberKeyword nameof
-syntax keyword amberKeyword not
-syntax keyword amberKeyword or
-syntax keyword amberKeyword pid
-syntax keyword amberKeyword pub
-syntax keyword amberKeyword pwd
-syntax keyword amberKeyword ref
-syntax keyword amberKeyword return
-syntax keyword amberKeyword rm
-syntax keyword amberKeyword silent
-syntax keyword amberKeyword sleep
-syntax keyword amberKeyword status
-syntax keyword amberKeyword succeeded
-syntax keyword amberKeyword sudo
-syntax keyword amberKeyword suppress
-syntax keyword amberKeyword test
-syntax keyword amberKeyword then
-syntax keyword amberKeyword touch
-syntax keyword amberKeyword trust
-syntax keyword amberKeyword unsafe
-syntax keyword amberKeyword while
-syntax match amberKeyword "\v\?"
-syntax match amberKeyword "\v__\w+"
-highlight link amberKeyword Keyword
+syntax keyword amberConditional if else then
+syntax keyword amberRepeat for in while loop break continue
+syntax keyword amberStatement return fail
+syntax keyword amberInclude import from
+syntax keyword amberStorageClass let const pub ref
+syntax keyword amberKeyword main test
+syntax keyword amberKeyword fun nextgroup=amberFunctionName skipwhite
+syntax match amberKeyword "\<__\w\+"
+highlight default link amberConditional Conditional
+highlight default link amberRepeat Repeat
+highlight default link amberStatement Statement
+highlight default link amberInclude Include
+highlight default link amberStorageClass StorageClass
+highlight default link amberKeyword Keyword
 
-" Functions; use positive lookahead to match `glob` in `glob(`.
-syntax match amberFunction "\v\w+(\()@="
-highlight link amberFunction Function
+" Command modifiers.
+syntax keyword amberModifier silent suppress trust unsafe sudo
+highlight default link amberModifier StorageClass
+
+" Failure handlers and failure propagation.
+syntax keyword amberException failed succeeded exited
+syntax match amberException "?"
+highlight default link amberException Exception
+
+" Builtins.
+syntax keyword amberBuiltin await cd clear cp disown echo exit lock mv rm sleep touch
+syntax keyword amberBuiltin len lines ls nameof pid pwd shellname shellversion status
+highlight default link amberBuiltin Function
+
+" Function names for definitions and calls.
+syntax match amberFunctionName "\h\w*" contained
+syntax match amberFunction "\<\h\w*\ze("
+highlight default link amberFunctionName Function
+highlight default link amberFunction Function
 
 " Data types.
-syntax keyword amberType Bool
-syntax keyword amberType Int
-syntax keyword amberType Null
-syntax keyword amberType Num
-syntax keyword amberType Text
-syntax match amberType "\vBool\?"
-syntax match amberType "\vInt\?"
-syntax match amberType "\vNull\?"
-syntax match amberType "\vNum\?"
-syntax match amberType "\vText\?"
-syntax match amberType "\v\[Bool\]"
-syntax match amberType "\v\[Int\]"
-syntax match amberType "\v\[Null\]"
-syntax match amberType "\v\[Num\]"
-syntax match amberType "\v\[Text\]"
-syntax match amberType "\v\[Bool\]\?"
-syntax match amberType "\v\[Int\]\?"
-syntax match amberType "\v\[Null\]\?"
-syntax match amberType "\v\[Num\]\?"
-syntax match amberType "\v\[Text\]\?"
-highlight link amberType Type
+syntax keyword amberType Text Num Int Bool Null
+highlight default link amberType Type
 
 " Operators.
-syntax match amberOperator "\v\+"
-syntax match amberOperator "\v\-"
-syntax match amberOperator "\v\*"
-syntax match amberOperator "\v\/"
-syntax match amberOperator "\v\%"
-syntax match amberOperator "\v\="
-syntax match amberOperator "\v\+\="
-syntax match amberOperator "\v\-\="
-syntax match amberOperator "\v\*\="
-syntax match amberOperator "\v\/\="
-syntax match amberOperator "\v\%\="
-syntax match amberOperator "\v\+\+"
-syntax match amberOperator "\v\-\-"
-syntax match amberOperator "\v\=\="
-syntax match amberOperator "\v\!\="
-syntax match amberOperator "\v\<"
-syntax match amberOperator "\v\>"
-syntax match amberOperator "\v\<\="
-syntax match amberOperator "\v\>\="
-syntax match amberOperator "\v\.\."
-syntax match amberOperator "\v\.\.="
-syntax match amberOperator "\v\-\-\="
-syntax keyword amberOperator and
-syntax keyword amberOperator or
-syntax keyword amberOperator not
-highlight link amberOperator Operator
+syntax match amberOperator "\.\.=\?\|[-+*/%]=\?\|[=!<>]=\|[<>=|]"
+syntax keyword amberOperator and or not is as
+highlight default link amberOperator Operator
 
-" Integers, decimals and booleans (must be defined after the operators,
-" so the syntax match for negative number `-42` takes precedence over
-" the one for subtraction operator `-`).
-syntax match amberNumber "\v\d+"
-syntax match amberNumber "\v\d+\.\d+"
-syntax match amberNumber "\v\-\d+"
-syntax match amberNumber "\v\-\d+\.\d+"
-syntax keyword amberNumber true
-syntax keyword amberNumber false
-syntax keyword amberNumber null
-highlight link amberNumber Number
+" Integers, floats (including `.5`), booleans and null.
+syntax match amberNumber "\<\d\+\>"
+syntax match amberFloat "\<\d\+\.\d\+\>"
+syntax match amberFloat "\%(\.\|\w\)\@<!\.\d\+\>"
+syntax keyword amberBoolean true false
+syntax keyword amberConstant null
+highlight default link amberNumber Number
+highlight default link amberFloat Float
+highlight default link amberBoolean Boolean
+highlight default link amberConstant Constant
 
-" Strings and commands, with interpolation.
-syntax region amberInterp start=/\v\{/ end=/\v\}/ contained
-syntax region amberString start=/\v"/ skip=/\v\\"/ end=/\v"/ contains=amberInterp keepend
-syntax region amberCommand start=/\v\$/ skip=/\v\\\$/ end=/\v\$/ contains=amberInterp keepend
-highlight link amberString String
-highlight link amberCommand Special
+" Expressions allowed inside `{...}` interpolation.
+syntax cluster amberExpr contains=amberString,amberCommand,amberNumber,amberFloat,amberBoolean,amberConstant,amberBuiltin,amberFunction,amberOperator,amberType,amberConditional,amberModifier,amberException
+
+" Strings and commands, with escapes and interpolation.
+syntax match amberEscape "\\." contained
+syntax region amberInterp matchgroup=amberInterpDelim start="{" end="}" contained contains=@amberExpr
+syntax region amberString start=/"/ skip=/\\\\\|\\"/ end=/"/ contains=amberEscape,amberInterp
+syntax match amberCommandOption "\%(\s\|\$\)\@<=--\?\a[[:alnum:]_-]*" contained
+syntax region amberCommand start=/\$/ skip=/\\\\\|\\\$/ end=/\$/ contains=amberEscape,amberInterp,amberCommandOption
+highlight default link amberEscape SpecialChar
+highlight default link amberInterpDelim Delimiter
+highlight default link amberString String
+highlight default link amberCommand Special
+highlight default link amberCommandOption Identifier
+
+" Blocks, for `foldmethod=syntax`.
+syntax region amberBlock start="{" end="}" transparent fold contains=TOP
 
 " Inline and documentation comments.
-syntax match amberComment "\v//.*$"
-highlight link amberComment Comment
+syntax keyword amberTodo TODO FIXME XXX NOTE contained
+syntax match amberComment "//.*$" contains=amberTodo
+syntax match amberDocComment "///.*$" contains=amberTodo
+highlight default link amberTodo Todo
+highlight default link amberComment Comment
+highlight default link amberDocComment SpecialComment
 
 let b:current_syntax = "amber"

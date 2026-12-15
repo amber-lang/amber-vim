@@ -7,63 +7,32 @@
 // Compiler flags.
 #[allow_generic_return]
 
-// Keywords.
-and
-as
-await
-break
-cd
-clear
-const
-continue
-cp
-disown
-echo
-else
-exit
-exited
-fail
-failed
-for
-from
-fun
-if
-import
-in
-is
-len
-let
-lines
-lock
-loop
-ls
-main
-mv
-nameof
-not
-or
-pid
-pub
-pwd
-ref
-return
-rm
-silent
-sleep
-status
-succeeded
-sudo
-suppress
-test
-then
-touch
-trust
-unsafe
-while
-failing()? // (highlights `?` only)
+/// Documentation comment. TODO: highlighted marker.
+
+// Conditionals and loops.
+if else then
+for in while loop break continue
+
+// Statements, imports and declarations.
+return fail
+import from
+let const pub ref
+main test
 __reserved // (highlights `__` and following word)
 
+// Command modifiers.
+silent suppress trust unsafe sudo
+
+// Failure handlers and propagation.
+failed succeeded exited
+failing()? // (highlights `?`)
+
+// Builtins.
+await cd clear cp disown echo exit lock mv rm sleep touch
+len lines ls nameof pid pwd shellname shellversion status
+
 // Functions; use positive lookahead to match `glob` in `glob(`.
+fun glob() {} // (highlights `glob` as the function name)
 glob() // (highlights `glob` only)
 glob   // (highlights nothing)
 
@@ -73,21 +42,10 @@ Int
 Null
 Num
 Text
-Bool?
-Int?
-Null?
-Num?
-Text?
-[Bool]
-[Int]
-[Null]
-[Num]
 [Text]
-[Bool]?
-[Int]?
-[Null]?
-[Num]?
-[Text]?
+[]
+Text | Int
+fun foo(): Text? {}
 
 // Operators.
 1 + 2
@@ -101,8 +59,6 @@ foo -= 3
 foo *= 3
 foo /= 3
 foo %= 3
-foo++
-foo--
 1 == 2
 1 != 2
 1 < 2
@@ -114,20 +70,21 @@ foo--
 foo and bar
 foo or bar
 not foo
+foo is Int
+foo as Text
 
-// Integers, decimals and booleans (must be defined after the operators,
-// so the syntax match for negative number `-42` takes precedence over
-// the one for subtraction operator `-`).
+// Integers, floats, booleans and null.
 42
 -42
 123.45
--123.45
+.5
 true
 false
 null
 
-// Strings and commands, with interpolation.
+// Strings and commands, with escapes and interpolation.
 "Simple string"
 "With quoted \"word\""
-"With interpolated {value}"
+"With interpolated {value} and escaped \{braces}"
 $ test -f {file} && cat {file} $
+$ ls --all -l \$HOME $
